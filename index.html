@@ -1387,6 +1387,16 @@
             transform: translateY(-4px);
             box-shadow: 0 14px 36px rgba(27, 60, 47, 0.45);
         }
+        /* ============ Odoo Slides Preview ============ */
+        .project-image .odoo-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease, transform .3s ease; }
+        .odoo-hint { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: 1.1rem; font-weight: 700; opacity: 0; transition: opacity .3s ease; }
+        .odoo-card:hover .odoo-cover, .odoo-card:focus-visible .odoo-cover { filter: blur(5px); transform: scale(1.06); }
+        .odoo-card:hover .odoo-hint, .odoo-card:focus-visible .odoo-hint { opacity: 1; }
+        .odoo-card .project-badge { z-index: 3; }
+        @media (hover: none) { .odoo-cover { filter: blur(2px); transform: scale(1.03); } .odoo-hint { opacity: 1; } }
+        .odoo-slides img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; border-radius: var(--radius-md); margin-bottom: 12px; }
+        .odoo-modal-footer { padding: 12px 16px; border-top: 1px solid var(--border-subtle); text-align: center; flex-shrink: 0; }
+        .odoo-full-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: var(--radius-md); background: var(--gold-surface); color: var(--gold); border: 1px solid var(--gold); font-weight: 700; }
     </style>
 </head>
 <body>
@@ -1539,10 +1549,12 @@
                 <p class="section-subtitle">نماذج من المشاريع التي أنجزتها وتعكس قدرتي على التنظيم والإخراج الاحترافي.</p>
             </div>
             <div class="projects-grid">
-                <div class="project-card reveal reveal-delay-1">
+                <div class="project-card odoo-card clickable reveal reveal-delay-1" style="cursor:pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="عرض شرائح مشروع أودو" onclick="openOdooModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openOdooModal();}">
                     <div class="project-image" style="background: linear-gradient(135deg, #1B3C2F 0%, #3D7358 50%, #2A5C45 100%);">
                         <span class="project-badge">مكتمل</span>
                         <div class="project-icon-overlay"><i class="fa-solid fa-file-powerpoint" style="font-size:4rem;color:rgba(255,255,255,0.55);"></i></div>
+                        <img class="odoo-cover" src="odoo-slide-1.webp" alt="غلاف عرض أودو" onerror="this.remove()">
+                        <span class="odoo-hint"><i class="fa-solid fa-eye"></i> انقر للعرض</span>
                     </div>
                     <div class="project-info">
                         <h3>عرض تقديمي لأودو</h3>
@@ -1721,9 +1733,27 @@
 
     <footer class="footer">
         <div class="container">
-            <p>© 2025 عبد الله أحمد الحسين <span class="gold-dot">•</span> جميع الحقوق محفوظة <span class="gold-dot">•</span> صُمم بكل عناية</p>
+            <p>© 2027 عبد الله أحمد الحسين <span class="gold-dot">•</span> جميع الحقوق محفوظة <span class="gold-dot">•</span> صُمم بكل عناية</p>
         </div>
     </footer>
+
+    <!-- Odoo Slides Modal -->
+    <div class="cert-modal-overlay" id="odooModal" onclick="if(event.target===this)closeOdooModal()">
+        <div class="cert-modal-box" role="dialog" aria-modal="true" aria-label="شرائح من عرض أودو">
+            <div class="cert-modal-header">
+                <span class="cert-modal-title"><i class="fa-solid fa-file-powerpoint" style="color:var(--gold);margin-left:8px;"></i> عرض تقديمي لأودو</span>
+                <button class="cert-modal-close" onclick="closeOdooModal()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cert-modal-body odoo-slides">
+                <img src="odoo-slide-1.webp" alt="الشريحة المختارة 1 من عرض أودو" loading="lazy">
+                <img src="odoo-slide-2.webp" alt="الشريحة المختارة 2 من عرض أودو" loading="lazy">
+                <img src="odoo-slide-3.webp" alt="الشريحة المختارة 3 من عرض أودو" loading="lazy">
+            </div>
+            <div class="odoo-modal-footer">
+                <a class="odoo-full-btn" href="https://canva.link/a1tqbwmn7qlhjha" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> عرض العرض التقديمي كامل</a>
+            </div>
+        </div>
+    </div>
 
     <!-- Certificate Modal -->
     <div class="cert-modal-overlay" id="certModal" onclick="closeCertModalOnOverlay(event)">
@@ -1928,6 +1958,17 @@
             console.log('🎨 الوضع:', savedTheme === 'dark' ? 'داكن 🌙' : 'فاتح ☀️');
             console.log('📱 متجاوب | 🎬 حركات سلسة | 🔢 عدادات | 🌓 وضع فاتح/داكن');
         })();
+
+        // ============ Odoo Slides Modal ============
+        function openOdooModal() {
+            document.getElementById('odooModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeOdooModal() {
+            document.getElementById('odooModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && document.getElementById('odooModal').classList.contains('active')) closeOdooModal(); });
 
         // ============ Certificate Modal ============
         function openCertModal() {
