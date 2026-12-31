@@ -1388,7 +1388,7 @@
             box-shadow: 0 14px 36px rgba(27, 60, 47, 0.45);
         }
         /* ============ Odoo Slides Preview ============ */
-        .project-image .odoo-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease, transform .3s ease; }
+        .project-image .odoo-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 68%; transition: filter .3s ease, transform .3s ease; }
         .odoo-hint { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: 1.1rem; font-weight: 700; opacity: 0; transition: opacity .3s ease; }
         .odoo-card:hover .odoo-cover, .odoo-card:focus-visible .odoo-cover { filter: blur(5px); transform: scale(1.06); }
         .odoo-card:hover .odoo-hint, .odoo-card:focus-visible .odoo-hint { opacity: 1; }
@@ -1397,6 +1397,8 @@
         .odoo-slides img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; border-radius: var(--radius-md); margin-bottom: 12px; }
         .odoo-modal-footer { padding: 12px 16px; border-top: 1px solid var(--border-subtle); text-align: center; flex-shrink: 0; }
         .odoo-full-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: var(--radius-md); background: var(--gold-surface); color: var(--gold); border: 1px solid var(--gold); font-weight: 700; }
+        .pharma-card .odoo-cover { object-position: top center; }
+        #pharmaModal img { aspect-ratio: auto; max-height: 75vh; }
     </style>
 </head>
 <body>
@@ -1553,14 +1555,14 @@
                     <div class="project-image" style="background: linear-gradient(135deg, #1B3C2F 0%, #3D7358 50%, #2A5C45 100%);">
                         <span class="project-badge">مكتمل</span>
                         <div class="project-icon-overlay"><i class="fa-solid fa-file-powerpoint" style="font-size:4rem;color:rgba(255,255,255,0.55);"></i></div>
-                        <img class="odoo-cover" src="odoo-slide-1.webp" alt="غلاف عرض أودو" onerror="this.remove()">
+                        <img class="odoo-cover" src="odoo-cover.webp" alt="غلاف عرض أودو" loading="lazy" onerror="this.remove()">
                         <span class="odoo-hint"><i class="fa-solid fa-eye"></i> انقر للعرض</span>
                     </div>
                     <div class="project-info">
                         <h3>عرض تقديمي لأودو</h3>
-                        <p>عرض تقديمي مكوّن من 15 شريحة يشرح كل ما يهم الطالب عن منصة Odoo، بأسلوب مرتب وواضح وسهل الفهم.</p>
+                        <p>عرض تقديمي مكوّن من 14 شريحة يشرح كل ما يهم الطالب عن منصة Odoo، بأسلوب مرتب وواضح وسهل الفهم.</p>
                         <div class="project-meta">
-                            <span class="project-meta-item"><i class="fa-solid fa-layer-group"></i> 25 شريحة</span>
+                            <span class="project-meta-item"><i class="fa-solid fa-layer-group"></i> 14 شريحة</span>
                             <span class="project-meta-item"><i class="fa-solid fa-tag"></i> عرض تقديمي</span>
                             <span class="project-meta-item"><i class="fa-solid fa-graduation-cap"></i> تعليمي</span>
                         </div>
@@ -1582,22 +1584,24 @@
                 </div>
            
             
-                                <div class="project-card reveal reveal-delay-3">
+                                <div class="project-card odoo-card pharma-card clickable reveal reveal-delay-3" style="cursor:pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="عرض لقطات تطبيق الصيدلية" onclick="togglePharma(true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePharma(true);}">
      <div class="project-image" style="background: linear-gradient(135deg, #1B3C2F 0%, #3D7358 50%, #2A5C45 100%);">
         <span class="project-badge">مكتمل</span>
         <div class="project-icon-overlay">
-            <i class="fa-solid fa-file-excel" style="font-size:4rem;color:rgba(255,255,255,0.55);"></i>
+            <i class="fa-solid fa-cash-register" style="font-size:4rem;color:rgba(255,255,255,0.55);"></i>
         </div>
+        <img class="odoo-cover" src="pharmacy-cover.webp" alt="واجهة تطبيق الصيدلية" loading="lazy" onerror="this.remove()">
+        <span class="odoo-hint"><i class="fa-solid fa-eye"></i> انقر للعرض</span>
     </div>
     <div class="project-info">
         <h3>برنامج محاسبة لصيدلية الإيمان</h3>
         <p>
-            برنامج محاسبة متكامل تم تطويره باستخدام Excel لإدارة عمليات صيدلية الإيمان، 
-            يشمل تسجيل المبيعات، إدارة المخزون، تتبع الأرباح، وتنظيم البيانات بطريقة سهلة وفعالة، وقلل الأخطاء الحسابية وسرع عملية إدخال .
+            برنامج محاسبة متكامل تم تطويره كتطبيق ويب لإدارة عمليات صيدلية الإيمان، 
+            يشمل تسجيل المبيعات، إدارة المخزون، تتبع الأرباح، وتنظيم البيانات بطريقة سهلة وفعالة، وقلل الأخطاء الحسابية وسرّع عملية الإدخال.
         </p>
         
         <div class="project-meta">
-            <span class="project-meta-item"><i class="fa-solid fa-file-excel"></i> Excel</span>
+            <span class="project-meta-item"><i class="fa-solid fa-globe"></i> تطبيق ويب</span>
             <span class="project-meta-item"><i class="fa-solid fa-cash-register"></i> محاسبة</span>
             <span class="project-meta-item"><i class="fa-solid fa-pills"></i> صيدلية</span>
         </div>
@@ -1733,7 +1737,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>© 2027 عبد الله أحمد الحسين <span class="gold-dot">•</span> جميع الحقوق محفوظة <span class="gold-dot">•</span> صُمم بكل عناية</p>
+            <p>© 2025 عبد الله أحمد الحسين <span class="gold-dot">•</span> جميع الحقوق محفوظة <span class="gold-dot">•</span> صُمم بكل عناية</p>
         </div>
     </footer>
 
@@ -1745,12 +1749,27 @@
                 <button class="cert-modal-close" onclick="closeOdooModal()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="cert-modal-body odoo-slides">
-                <img src="odoo-slide-1.webp" alt="الشريحة المختارة 1 من عرض أودو" loading="lazy">
-                <img src="odoo-slide-2.webp" alt="الشريحة المختارة 2 من عرض أودو" loading="lazy">
-                <img src="odoo-slide-3.webp" alt="الشريحة المختارة 3 من عرض أودو" loading="lazy">
+                <img data-src="odoo-slide-1.webp" alt="الشريحة المختارة 1 من عرض أودو">
+                <img data-src="odoo-slide-2.webp" alt="الشريحة المختارة 2 من عرض أودو">
+                <img data-src="odoo-slide-3.webp" alt="الشريحة المختارة 3 من عرض أودو">
             </div>
             <div class="odoo-modal-footer">
-                <a class="odoo-full-btn" href="https://canva.link/a1tqbwmn7qlhjha" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> عرض العرض التقديمي كامل</a>
+                <a class="odoo-full-btn" href="odoo.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> عرض العرض التقديمي كامل</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pharmacy Screenshots Modal -->
+    <div class="cert-modal-overlay" id="pharmaModal" onclick="if(event.target===this)togglePharma(false)">
+        <div class="cert-modal-box" role="dialog" aria-modal="true" aria-label="لقطات من تطبيق الصيدلية">
+            <div class="cert-modal-header">
+                <span class="cert-modal-title"><i class="fa-solid fa-pills" style="color:var(--gold);margin-left:8px;"></i> برنامج محاسبة لصيدلية الإيمان</span>
+                <button class="cert-modal-close" onclick="togglePharma(false)" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cert-modal-body odoo-slides">
+                <img data-src="pharmacy-slide-1.webp" alt="لقطة 1 من تطبيق الصيدلية">
+                <img data-src="pharmacy-slide-2.webp" alt="لقطة 2 من تطبيق الصيدلية">
+                <img data-src="pharmacy-slide-3.webp" alt="لقطة 3 من تطبيق الصيدلية">
             </div>
         </div>
     </div>
@@ -1961,6 +1980,7 @@
 
         // ============ Odoo Slides Modal ============
         function openOdooModal() {
+            document.querySelectorAll('#odooModal img[data-src]').forEach(function(i) { i.src = i.dataset.src; i.removeAttribute('data-src'); });
             document.getElementById('odooModal').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -1969,6 +1989,16 @@
             document.body.style.overflow = '';
         }
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && document.getElementById('odooModal').classList.contains('active')) closeOdooModal(); });
+
+        // ============ Pharmacy Screenshots Modal ============
+        function togglePharma(open) {
+            var m = document.getElementById('pharmaModal');
+            if (!open && !m.classList.contains('active')) return;
+            if (open) m.querySelectorAll('img[data-src]').forEach(function(i) { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+            m.classList.toggle('active', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') togglePharma(false); });
 
         // ============ Certificate Modal ============
         function openCertModal() {
